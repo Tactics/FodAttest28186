@@ -9,10 +9,8 @@
         }
     ],
     "require": {
-        "php": ">=7.4",
-        "setbased/rijksregisternummer": "^1.2",
-        "beberlei/assert": "^3.3",
-        "nesbot/carbon": "^2.64"
+        "php": "^7.3 || ^8.0",
+        "beberlei/assert": "^3.3"
     },
     "autoload": {
         "psr-4": {
@@ -27,10 +25,8 @@
     },
     "require-dev": {
         "symplify/easy-coding-standard": "^11.1",
-        "roave/security-advisories": "dev-latest",
-        "phpunit/phpunit": "^9.5",
-        "phpstan/phpstan": "^1.9",
-        "symplify/easy-ci": "^11.1"
+        "phpunit/phpunit": "^9.6",
+        "phpstan/phpstan": "^1.9"
     },
     "scripts": {
         "fix-style": [
@@ -51,10 +47,5 @@
         "phpstan-cli": [
             "./vendor/bin/phpstan analyse --memory-limit=-1 --error-format github --ansi"
         ]
-    },
-    "config": {
-        "allow-plugins": {
-            "kylekatarnls/update-helper": true
-        }
     }
 }

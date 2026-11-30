@@ -8,7 +8,8 @@ use Generator;
 
 final class TariffCollection
 {
-    private array $values;
+    /** @var Tariff[] */
+    private $values;
 
     public function __construct()
     {
@@ -27,8 +28,7 @@ final class TariffCollection
     {
         Assertion::lessThan($this->length(), 4, 'Tariff collection can only consist of 4 items');
         $new = clone ($this);
-        $values = [...$this->values, $tariff];
-        $new->values = $values;
+        $new->values[] = $tariff;
 
         return $new;
     }

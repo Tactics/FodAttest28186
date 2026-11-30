@@ -6,7 +6,7 @@ use Tactics\FodAttest28186\ValueObject\DayOfBirth;
 use Tactics\FodAttest28186\ValueObject\NationalRegistryNumber;
 
 /**
- * Interface because we need to support PHP7.4, and we can not use Union types
+ * Interface because we need to support PHP 7.3, and we can not use Union types
  **/
 interface Child
 {

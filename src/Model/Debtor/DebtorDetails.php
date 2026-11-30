@@ -12,15 +12,20 @@ use Tactics\FodAttest28186\ValueObject\DayOfBirth;
  */
 final class DebtorDetails
 {
-    private string $familyName;
+    /** @var string */
+    private $familyName;
 
-    private string $givenName;
+    /** @var string */
+    private $givenName;
 
-    private Address $address;
+    /** @var Address */
+    private $address;
 
-    private DayOfBirth $dayOfBirth;
+    /** @var DayOfBirth */
+    private $dayOfBirth;
 
-    private string $placeOfBirth;
+    /** @var string */
+    private $placeOfBirth;
 
     /**
      * @param string $familyName

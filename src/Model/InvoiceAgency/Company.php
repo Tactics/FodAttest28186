@@ -14,15 +14,20 @@ use Tactics\FodAttest28186\ValueObject\DivisionNumber;
  */
 final class Company implements InvoiceAgency
 {
-    private string $name;
+    /** @var string */
+    private $name;
 
-    private Address $address;
+    /** @var Address */
+    private $address;
 
-    private CompanyNumber $companyNumber;
+    /** @var CompanyNumber */
+    private $companyNumber;
 
-    private ?Certifier $certifier = null;
+    /** @var Certifier|null */
+    private $certifier = null;
 
-    private ?DivisionNumber $division = null;
+    /** @var DivisionNumber|null */
+    private $division = null;
 
     /**
      * @param string $name
@@ -52,7 +57,10 @@ final class Company implements InvoiceAgency
         return $clone;
     }
 
-    public function withCertifier(Certifier $certifier): self
+    /**
+     * @return Company
+     */
+    public function withCertifier(Certifier $certifier): InvoiceAgency
     {
         $clone = clone $this;
         $clone->certifier = $certifier;

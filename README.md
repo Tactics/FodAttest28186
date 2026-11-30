@@ -42,7 +42,7 @@ There also is an [FAQ](https://financien.belgium.be/sites/default/files/download
 
 ## Technical information
 
-This package is written in **PHP7.4** because it will also be used by applications that lag behind on PHP versions.
+This package supports **PHP 7.3 up to 8.x** (since 4.0) because it will also be used by applications that lag behind on PHP versions.
 In an ideal world we write this packaged in the latest PHP version and have rector make a build to an older PHP version.
 This package would be the ideal test case for such a setup.
 

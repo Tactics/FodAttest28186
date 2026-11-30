@@ -7,7 +7,8 @@ use Assert\AssertionFailedException;
 
 final class PhoneNumber
 {
-    private string $phoneNumber;
+    /** @var string */
+    private $phoneNumber;
 
     /**
      * @throws AssertionFailedException

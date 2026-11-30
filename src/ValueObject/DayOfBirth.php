@@ -4,19 +4,22 @@ namespace Tactics\FodAttest28186\ValueObject;
 
 use Assert\Assertion;
 use Assert\AssertionFailedException;
-use Carbon\Carbon;
+use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 
 final class DayOfBirth
 {
-    private Carbon $dayOfBirth;
+    /** @var DateTimeImmutable */
+    private $dayOfBirth;
 
     /**
      * @throws AssertionFailedException
      */
-    private function __construct(Carbon $dayOfBirth)
+    private function __construct(DateTimeImmutable $dayOfBirth)
     {
-        Assertion::false($dayOfBirth->isFuture(), 'A date of birth can not be in the future');
+        $now = new DateTimeImmutable('now', $dayOfBirth->getTimezone());
+        Assertion::false($dayOfBirth > $now, 'A date of birth can not be in the future');
         $this->dayOfBirth = $dayOfBirth;
     }
 
@@ -25,35 +28,29 @@ final class DayOfBirth
      */
     public static function fromDateTime(DateTimeInterface $dayOfBirth): DayOfBirth
     {
-        $toCarbon = (new Carbon($dayOfBirth));
-        return new self($toCarbon);
+        return new self(self::toImmutable($dayOfBirth));
     }
 
     public function whenAge(int $age): DayOfBirth
     {
         $new = clone ($this);
-        $dayOfBirth = clone ($this->dayOfBirth);
-        $new->dayOfBirth = $dayOfBirth->addYears($age);
+        $new->dayOfBirth = $this->dayOfBirth->modify(sprintf('+%d years', $age));
         return $new;
     }
 
     public function isBefore(DateTimeInterface $dateTime): bool
     {
-        $toCarbon = (new Carbon($dateTime))->startOfDay();
-        return $this->dayOfBirth->startOfDay()->isBefore($toCarbon);
+        return self::startOfDay($this->dayOfBirth) < self::startOfDay($dateTime);
     }
 
     public function isSameDay(DateTimeInterface $dateTime): bool
     {
-        $toCarbon = (new Carbon($dateTime))->startOfDay();
-        return $this->dayOfBirth->startOfDay()->isSameDay($toCarbon);
+        return $this->dayOfBirth->format('Y-m-d') === $dateTime->format('Y-m-d');
     }
 
     public function isBeforeOrEqual(DateTimeInterface $dateTime): bool
     {
-        $toCarbon = (new Carbon($dateTime))->startOfDay();
-        return $this->dayOfBirth->startOfDay()->isBefore($toCarbon) ||
-            $this->dayOfBirth->startOfDay()->isSameDay($toCarbon);
+        return $this->isBefore($dateTime) || $this->isSameDay($dateTime);
     }
 
     public function format(): string
@@ -61,11 +58,18 @@ final class DayOfBirth
         return $this->dayOfBirth->format('d-m-Y');
     }
 
-    /**
-     * @return \DateTime
-     */
-    public function toPhpDateTime(): \DateTime
+    public function toPhpDateTime(): DateTime
     {
-        return $this->dayOfBirth->toDateTime();
+        return DateTime::createFromImmutable($this->dayOfBirth);
+    }
+
+    private static function toImmutable(DateTimeInterface $dateTime): DateTimeImmutable
+    {
+        return new DateTimeImmutable($dateTime->format('Y-m-d H:i:s.u'), $dateTime->getTimezone());
+    }
+
+    private static function startOfDay(DateTimeInterface $dateTime): DateTimeImmutable
+    {
+        return self::toImmutable($dateTime)->setTime(0, 0);
     }
 }

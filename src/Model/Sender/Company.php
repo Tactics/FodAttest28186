@@ -14,19 +14,26 @@ use Tactics\FodAttest28186\ValueObject\PhoneNumber;
  */
 final class Company implements Sender
 {
-    private string $name;
+    /** @var string */
+    private $name;
 
-    private Address $address;
+    /** @var Address */
+    private $address;
 
-    private PhoneNumber $phoneNumber;
+    /** @var PhoneNumber */
+    private $phoneNumber;
 
-    private string $email;
+    /** @var string */
+    private $email;
 
-    private CompanyNumber $companyNumber;
+    /** @var CompanyNumber */
+    private $companyNumber;
 
-    private SenderContact $senderContact;
+    /** @var SenderContact */
+    private $senderContact;
 
-    private ?DivisionNumber $division = null;
+    /** @var DivisionNumber|null */
+    private $division = null;
 
     /**
      * @param string $name

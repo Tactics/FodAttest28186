@@ -5,7 +5,7 @@ namespace Tactics\FodAttest28186\Enum;
 use ReflectionClass;
 
 /**
- * We write this class because this package has to be PHP7.4 compliant.
+ * We write this class because this package has to be PHP 7.3 compliant.
  * Once every project is on PHP8 (or we create a new tag that is PHP8 compliant),
  * we can get rid of this class and convert the child classes to actual Enums
  */

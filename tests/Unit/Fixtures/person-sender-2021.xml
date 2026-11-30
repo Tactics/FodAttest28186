@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Verzendingen><Verzending>    <v0002_inkomstenjaar>2021</v0002_inkomstenjaar>
+    <v0010_bestandtype>BELCOTAX</v0010_bestandtype>
+    <v0011_aanmaakdatum>CREATION-DATE</v0011_aanmaakdatum>
+    <v0014_naam>Jan Janssens</v0014_naam>
+    <v0015_adres>Een heel erg lange straatnaam di</v0015_adres>
+    <v0016_postcode>9000</v0016_postcode>
+    <v0017_gemeente>Gent</v0017_gemeente>
+    <v0018_telefoonnummer>092345678</v0018_telefoonnummer>
+    <v0021_contactpersoon>Jan Janssens</v0021_contactpersoon>
+    <v0022_taalcode>2</v0022_taalcode>
+    <v0023_emailadres>jan@example.be</v0023_emailadres>    <v0025_typeenvoi>1</v0025_typeenvoi>
+    <v0028_landwoonplaats>150</v0028_landwoonplaats><v0030_nationaalnummer>85110230146</v0030_nationaalnummer><Aangiften><Aangifte><a1002_inkomstenjaar>2021</a1002_inkomstenjaar><a1011_naamnl1>Jan Janssens</a1011_naamnl1>    <a1013_adresnl>Een heel erg lange straatnaam di</a1013_adresnl>
+    <a1014_postcodebelgisch>9000</a1014_postcodebelgisch>
+    <a1015_gemeente>Gent</a1015_gemeente>
+    <a1016_landwoonplaats>150</a1016_landwoonplaats>
+    <a1020_taalcode>1</a1020_taalcode><a1037_nationaalnr>85110230146</a1037_nationaalnr><Opgaven><Opgave32586>    <Fiche28186>
+    <f2002_inkomstenjaar>2021</f2002_inkomstenjaar>
+    <f2005_registratienummer>85110230146</f2005_registratienummer>    <f2008_typefiche>28186</f2008_typefiche>
+    <f2009_volgnummer>1</f2009_volgnummer>
+    <f2010_referentie>P-2021-1</f2010_referentie>
+    <f2011_nationaalnr>80031507710</f2011_nationaalnr>
+    <f2012_geboortedatum/>                <f2013_naam>Janssens</f2013_naam>
+                <f2014_naampartner/>
+                <f2015_adres>Kerkstraat 1</f2015_adres><f2016_postcodebelgisch>9000</f2016_postcodebelgisch>                <f2017_gemeente>Gent</f2017_gemeente>    <f2018_landwoonplaats>150</f2018_landwoonplaats>
+    <f2028_typetraitement>0</f2028_typetraitement>
+    <f2029_enkelopgave325>0</f2029_enkelopgave325>                <f2114_voornamen>Piet</f2114_voornamen>    <f86_2031_certificationautorisation />                <f86_2055_begindate1>05-07-2021</f86_2055_begindate1>
+                <f86_2056_enddate1>09-07-2021</f86_2056_enddate1>
+                <f86_2059_totaalcontrole>140</f86_2059_totaalcontrole>
+                <f86_2060_amount1>70</f86_2060_amount1>
+                <f86_2061_amount2></f86_2061_amount2>
+                <f86_2062_amount3></f86_2062_amount3>
+                <f86_2063_amount4></f86_2063_amount4>
+                <f86_2064_totalamount>70</f86_2064_totalamount>
+                <f86_2093_begindate2></f86_2093_begindate2>    <f86_2100_certifierpostnr />    <f86_2101_childcountry />
+    <f86_2102_childaddress />
+    <f86_2106_childname />
+    <f86_2107_childfirstname />    <f86_2109_certifiercbenumber />    <f86_2110_numberofday1>5</f86_2110_numberofday1>
+    <f86_2111_dailytariff1>14</f86_2111_dailytariff1>
+    <f86_2113_numberofday2></f86_2113_numberofday2>
+    <f86_2115_dailytariff2></f86_2115_dailytariff2>
+    <f86_2116_numberofday3></f86_2116_numberofday3>
+    <f86_2117_dailytariff3></f86_2117_dailytariff3>
+    <f86_2119_numberofday4></f86_2119_numberofday4>
+    <f86_2120_dailytariff4></f86_2120_dailytariff4>    <f86_2144_enddate2></f86_2144_enddate2>    <f86_2153_nnchild>15061012360</f86_2153_nnchild>    <f86_2157_begindate3></f86_2157_begindate3>
+    <f86_2158_enddate3></f86_2158_enddate3>
+    <f86_2161_begindate4></f86_2161_begindate4>
+    <f86_2162_enddate4></f86_2162_enddate4></Fiche28186></Opgave32586></Opgaven>    <r8002_inkomstenjaar>2021</r8002_inkomstenjaar>
+    <r8005_registratienummer>85110230146</r8005_registratienummer>    <r8010_aantalrecords>3</r8010_aantalrecords>
+    <r8011_controletotaal>1</r8011_controletotaal>
+    <r8012_controletotaal>140</r8012_controletotaal></Aangifte></Aangiften>    <r9002_inkomstenjaar>2021</r9002_inkomstenjaar>
+    <r9010_aantallogbestanden>3</r9010_aantallogbestanden>
+    <r9011_totaalaantalrecords>5</r9011_totaalaantalrecords>
+    <r9012_controletotaal>1</r9012_controletotaal>
+    <r9013_controletotaal>140</r9013_controletotaal></Verzending></Verzendingen>

@@ -7,7 +7,8 @@ use Assert\AssertionFailedException;
 
 final class DivisionNumber
 {
-    private int $value;
+    /** @var int */
+    private $value;
 
     /**
      * @param int $value
