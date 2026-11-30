@@ -6,7 +6,19 @@ Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) princip
 
 ## Unreleased / 4.0.0
 
-New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. No new features: the XML generator produces the same output as 3.x (guarded by a golden-file test).
+New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. The XML generator produces the same output as 3.x (guarded by a golden-file test) and stays the format for income years up to 2025.
+
+### Added
+- Belcotax-on-web 2.0 JSON Lines export for fiche 281.86 (income year 2026 and later): `JsonLines\JsonLinesExporter::export(Contact, FiscaalAttest[])` returns a `JsonLinesExport` with the file content and the fichesleutels it contains.
+- App-agnostic model in `Tactics\FodAttest28186\JsonLines`: `Organisator` (written as `d`, organisation or person), `Schuldenaar` (`b`), `Child` (`childRef`), `Contact` (`c`), optional `Certifier` (`certRef`) with the Section I fields, `FiscaalAttest` and `Periode`. The caller supplies the keys.
+- Periodes are sorted by start date and split into fiches of at most 4, keyed `{key base}-{n}`; field 2010 carries the same key.
+- Half days are rounded up to whole days in the file; amounts are exact decimals (strings or integers, floats are refused) and are never changed.
+- Every resource is written once, before the fiches. No header, totals records, totals fields or delete lines are written.
+- Keys are unique across the whole file: a resource key may repeat only with identical data; any other repeat (resource with different data, two fiches, a fiche and a resource, the contact and another record) throws `JsonLines\DuplicateKeyException`, naming only the key.
+- Periodes with the same start date are ordered on end date, days, day rate and amount, so the output does not depend on the caller's order. An attest without periodes is refused.
+- `JsonLines\NisCountryCode`: ISO 3166-1 alpha-2 to NIS country code for the current ISO-2 codes in the Statbel list (codes without an end date, as consulted in 2026), e.g. BE = 150, DE = 103; unknown codes are rejected.
+- Schema-level value checks (days, amounts, key length, contact fields) are not done by the model constructors; they belong to a separate validation step.
+- The schema ids (`$s`) are constants in `JsonLines\SchemaVersion` (fiche `urn:f:d:2026:86:2`).
 
 ### Changed
 - PHP requirement widened from `>=7.4` to `^7.3 || ^8.0`. Typed properties and array unpacking were replaced by PHP 7.3 compatible code.

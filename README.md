@@ -46,6 +46,30 @@ This package supports **PHP 7.3 up to 8.x** (since 4.0) because it will also be 
 In an ideal world we write this packaged in the latest PHP version and have rector make a build to an older PHP version.
 This package would be the ideal test case for such a setup.
 
+## Belcotax-on-web 2.0 (income year 2026 and later)
+
+From income year 2026 Belcotax only accepts JSON Lines. Build the model and export it:
+
+```php
+use Tactics\FodAttest28186\JsonLines as Belcotax;
+
+$home = new Belcotax\Address('Voorbeeldstraat', '12', null, '2000', 'Antwerpen', 'BE');
+$attest = new Belcotax\FiscaalAttest(
+    'F86-2026-981',                                   // key base: fiches become F86-2026-981-1, -2, ...
+    Belcotax\Organisator::organisation('ORG-12', '0308357159', 'Stad Voorbeeld - Sportdienst', $home),
+    new Belcotax\Schuldenaar('P-1', '99090999997', 'Peeters', 'An', $home),
+    new Belcotax\Child('C-1', '00000000128', 'Peeters', 'Lotte', new DateTimeImmutable('2019-05-01'), $home),
+    [new Belcotax\Periode(new DateTimeImmutable('2026-07-06'), new DateTimeImmutable('2026-07-10'), '4.5', '17.30', '77.85')]
+);
+$contact = new Belcotax\Contact('C-SPORT', 'belcotax@example.org', 'nl', 'Sportdienst');
+
+$export = (new Belcotax\JsonLinesExporter())->export($contact, [$attest]);
+file_put_contents('281-86.jsonl', $export->content());
+```
+
+Pass amounts as decimal strings (or integers), never as floats. The schema version is a constant in
+`SchemaVersion`: a new FOD schema version means a new release of this package.
+
 ## Code Documentation
 
 Code should always be documented as to what they mean in function of the tax certificate
