@@ -4,6 +4,8 @@ namespace Tactics\FodAttest28186\JsonLines;
 
 /**
  * @internal Maps the model to Belcotax records. Empty values are left out, as Belcotax requires.
+ * An unknown country is kept as given so records can still be compared for key uniqueness; the validation step
+ * guarantees such a record is never written.
  */
 final class RecordMapper
 {
@@ -174,9 +176,10 @@ final class RecordMapper
     /** @return array<string, string>|null */
     private static function address(?Address $address): ?array
     {
-        if ($address === null) {
+        if ($address === null || $address->isEmpty()) {
             return null;
         }
+        $country = $address->countryIso2();
 
         return self::withoutEmpty([
             's' => $address->street(),
@@ -184,7 +187,7 @@ final class RecordMapper
             'b' => $address->box(),
             'p' => $address->postcode(),
             'c' => $address->municipality(),
-            'l' => NisCountryCode::fromIso2($address->countryIso2()),
+            'l' => NisCountryCode::isKnown($country) ? NisCountryCode::fromIso2($country) : $country,
         ]);
     }
 

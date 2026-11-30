@@ -55,6 +55,15 @@ final class NationalRegistryNumber
         return $this->nationalRegistryNumber;
     }
 
+    /**
+     * Only the modulo 97 check (born before or from 2000), without the birthday and counter checks of fromString().
+     * Belcotax checks no more than this; its own test numbers use counter 999.
+     */
+    public static function hasValidChecksum(string $number): bool
+    {
+        return preg_match('/^\d{11}$/', $number) === 1 && self::bornBefore2000($number) !== null;
+    }
+
     private static function isValid(string $number): bool
     {
         if (preg_match('/^\d{11}$/', $number) !== 1) {

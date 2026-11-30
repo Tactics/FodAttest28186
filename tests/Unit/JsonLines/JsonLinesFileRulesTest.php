@@ -98,16 +98,16 @@ final class JsonLinesFileRulesTest extends TestCase
     {
         $attest = ModelFixtures::attest('F86-2026-1', [
             new Periode(new DateTime('2026-01-05 13:45:00'), new DateTime('2026-01-05 18:00:00'), 1, '10.2', '10.20'),
-            new Periode(new DateTimeImmutable('2026-01-12'), new DateTimeImmutable('2026-01-16'), 5, null, '0.30'),
-            new Periode(new DateTimeImmutable('2026-01-19'), new DateTimeImmutable('2026-01-23'), 5, 17, '1234567.890'),
+            new Periode(new DateTimeImmutable('2026-01-12'), new DateTimeImmutable('2026-01-16'), 5, 17, '0.30'),
+            new Periode(new DateTimeImmutable('2026-01-19'), new DateTimeImmutable('2026-01-23'), 5, null, '1234567.890'),
         ]);
 
         $export = (new JsonLinesExporter())->export(ModelFixtures::contact(), [$attest]);
 
         $this->assertStringContainsString(
             '"4101":[{"2055":"2026-01-05","2056":"2026-01-05","2110":1,"2111":10.20,"2060":10.20},'
-            . '{"2055":"2026-01-12","2056":"2026-01-16","2110":5,"2060":0.30},'
-            . '{"2055":"2026-01-19","2056":"2026-01-23","2110":5,"2111":17.00,"2060":1234567.89}]',
+            . '{"2055":"2026-01-12","2056":"2026-01-16","2110":5,"2111":17.00,"2060":0.30},'
+            . '{"2055":"2026-01-19","2056":"2026-01-23","2110":5,"2060":1234567.89}]',
             $export->content()
         );
     }
@@ -162,15 +162,5 @@ final class JsonLinesFileRulesTest extends TestCase
             . '"a":{"s":"Hauptstraße","n":"12a","p":"10115","c":"Somewhere","l":"' . $nis . '"}}',
             $export->content()
         );
-    }
-
-    public function testAnUnknownCountryIsRefused(): void
-    {
-        $nowhere = new Address('Street', '1', null, '1000', 'City', 'ZZ');
-        $attest = new FiscaalAttest('F86-2026-1', ModelFixtures::organisator(), ModelFixtures::schuldenaar('P-1', $nowhere), ModelFixtures::child(), [ModelFixtures::oneWeek()]);
-
-        $this->expectException(InvalidArgumentException::class);
-
-        (new JsonLinesExporter())->export(ModelFixtures::contact(), [$attest]);
     }
 }

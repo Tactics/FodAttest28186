@@ -1,0 +1,8 @@
+{"$s":"urn:r:d:c:1","k":"C-SPORT","fn":["Sportdienst"],"e":"belcotax@example.org","l":"nl"}
+{"$s":"urn:r:d:o:1","k":"ORG-12","i":{"cbein":"0308357159"},"n":{"nl":"Stad Voorbeeld - Sportdienst"},"a":{"s":"Grote Markt","n":"1","p":"2000","c":"Antwerpen","l":"150"}}
+{"$s":"urn:r:d:p:1","k":"P-1","i":{"ssin":"99090999997"},"fn":["An"],"ln":["Peeters"],"a":{"s":"Voorbeeldstraat","n":"12","p":"2000","c":"Antwerpen","l":"150"}}
+{"$s":"urn:r:d:p:1","k":"C-1","i":{"ssin":"00000000128"},"fn":["Lotte"],"ln":["Peeters"],"bd":"2019-05-01","a":{"s":"Voorbeeldstraat","n":"12","p":"2000","c":"Antwerpen","l":"150"}}
+{"$s":"urn:r:d:p:1","k":"P-3","fn":["Jan"],"ln":["Janssens"],"a":{"s":"Kerkstraat","n":"3","p":"9000","c":"Gent","l":"150"}}
+{"$s":"urn:r:d:p:1","k":"C-3","fn":["Mila"],"ln":["Janssens"],"bd":"2020-02-29","a":{"s":"Kerkstraat","n":"3","p":"9000","c":"Gent","l":"150"}}
+{"$s":"urn:f:d:2026:86:2","k":"F86-2026-1-1","2010":"F86-2026-1-1","b":"P-1","childRef":"C-1","d":"ORG-12","c":"C-SPORT","4101":[{"2055":"2026-07-06","2056":"2026-07-10","2110":5,"2111":15.00,"2060":75.00}]}
+{"$s":"urn:f:d:2026:86:2","k":"F86-2026-3-1","2010":"F86-2026-3-1","b":"P-3","childRef":"C-3","d":"ORG-12","c":"C-SPORT","4101":[{"2055":"2026-07-06","2056":"2026-07-10","2110":5,"2060":90.50}]}

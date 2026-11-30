@@ -67,4 +67,14 @@ final class Address
     {
         return $this->countryIso2;
     }
+
+    public function isEmpty(): bool
+    {
+        return $this->countryIso2 === ''
+            && $this->street === null
+            && $this->number === null
+            && $this->box === null
+            && $this->postcode === null
+            && $this->municipality === null;
+    }
 }

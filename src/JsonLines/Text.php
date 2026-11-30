@@ -39,4 +39,9 @@ final class Text
 
         return $result;
     }
+
+    public static function length(string $value): int
+    {
+        return (int) preg_match_all('/./su', $value);
+    }
 }
