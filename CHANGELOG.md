@@ -4,7 +4,7 @@ All notable changes to this package will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
-## 4.0.0 - YYYY-MM-DD
+## 4.0.0 - 2026-11-30
 
 New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. The XML generator (`XmlGenerator`) is kept unchanged for income years up to 2025: it produces the same output as 3.x (guarded by a golden-file test). Income year 2026 and later use the new JSON Lines export in `Tactics\FodAttest28186\JsonLines`.
 
