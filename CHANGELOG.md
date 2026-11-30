@@ -4,9 +4,11 @@ All notable changes to this package will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
-## Unreleased / 4.0.0
+## 4.0.0 - YYYY-MM-DD
 
-New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. The XML generator produces the same output as 3.x (guarded by a golden-file test) and stays the format for income years up to 2025.
+New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. The XML generator (`XmlGenerator`) is kept unchanged for income years up to 2025: it produces the same output as 3.x (guarded by a golden-file test). Income year 2026 and later use the new JSON Lines export in `Tactics\FodAttest28186\JsonLines`.
+
+Breaking: the PHP range, the removed `nesbot/carbon` and `setbased/rijksregisternummer` dependencies, the `withCertifier()` return type and the exceptions thrown by `NationalRegistryNumber` (see Changed and Removed).
 
 ### Added
 - Belcotax-on-web 2.0 JSON Lines export for fiche 281.86 (income year 2026 and later): `JsonLines\JsonLinesExporter::export(Contact, FiscaalAttest[])` returns a `JsonLinesExport` with the file content and the fichesleutels it contains.
@@ -31,6 +33,7 @@ New major line, branched from 3.x, so PHP 7.3 applications and newer ones can sh
 - `DayOfBirth` is backed by `DateTimeImmutable` instead of Carbon. `toPhpDateTime()` still returns a `\DateTime`.
 - `NationalRegistryNumber` validates numbers itself (same rules as `setbased/rijksregisternummer`). A number with a valid checksum but an impossible month (e.g. 13) now throws `Assert\AssertionFailedException` instead of `SetBased\Exception\FallenException`.
 - `NationalRegistryNumber::dayOfBirth()` throws `Assert\AssertionFailedException` for a bis number without a known birthday, instead of a PHP type error.
+- Dev dependency `phpunit/phpunit` raised from `^9.5` to `^9.6`.
 - CI runs on PHP 7.3, 7.4 and 8.0 to 8.4.
 
 ### Removed

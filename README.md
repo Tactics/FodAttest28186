@@ -48,7 +48,8 @@ This package would be the ideal test case for such a setup.
 
 ## Belcotax-on-web 2.0 (income year 2026 and later)
 
-From income year 2026 Belcotax only accepts JSON Lines. Build the model and export it:
+From income year 2026 Belcotax only accepts JSON Lines; the XML generator stays for income years up to 2025.
+Build the model with your own keys and export it:
 
 ```php
 use Tactics\FodAttest28186\JsonLines as Belcotax;
@@ -61,11 +62,27 @@ $attest = new Belcotax\FiscaalAttest(
     new Belcotax\Child('C-1', '00000000128', 'Peeters', 'Lotte', new DateTimeImmutable('2019-05-01'), $home),
     [new Belcotax\Periode(new DateTimeImmutable('2026-07-06'), new DateTimeImmutable('2026-07-10'), '4.5', '17.30', '77.85')]
 );
-$contact = new Belcotax\Contact('C-SPORT', 'belcotax@example.org', 'nl', 'Sportdienst');
+$contact = new Belcotax\Contact('C-SPORT', 'belcotax@example.org', 'nl', 'Jan', 'Janssens', '+32470123456');
 
 $export = (new Belcotax\JsonLinesExporter())->export($contact, [$attest]);
 file_put_contents('281-86.jsonl', $export->content());
+$written = $export->ficheKeys();                      // ['F86-2026-981-1']
+
+$report = $export->report();
+foreach ($report->skippedAttests() as $skipped) {     // left out of the file, with all their fiches
+    foreach ($skipped->reasons() as $reason) {
+        echo $skipped->keyBase(), ': ', $reason->code(), ' - ', $reason->message(), PHP_EOL;
+    }
+}
+foreach ($report->warnings() as $warning) {           // written, but Belcotax will warn
+    echo $warning->keyBase(), ': ', $warning->reason()->message(), PHP_EOL;
+}
 ```
+
+Every attest is validated first, so the file is always accepted as a whole: an invalid attest is left out and listed
+in `skippedAttests()`, an invalid contact, organisator or certifier in `invalidResources()`. Translate a `Reason` on
+`code()` and `parameters()` (the tokens are documented on `Reason`); `message()` is English. A key that is reused with
+different data throws `DuplicateKeyException`.
 
 Pass amounts as decimal strings (or integers), never as floats. The schema version is a constant in
 `SchemaVersion`: a new FOD schema version means a new release of this package.
