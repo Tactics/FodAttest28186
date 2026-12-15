@@ -39,7 +39,7 @@ final class FiscaalAttest
     private $certifiedTo;
 
     /**
-     * Key length (at most 255 characters) is checked by the validation step, not here.
+     * Fiche key length (at most 100 characters, field 2010) is checked by the validation step, not here.
      *
      * @param string $keyBase the fichesleutels are "{keyBase}-1", "{keyBase}-2", ...
      * @param Periode[] $periodes at least one

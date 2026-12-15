@@ -4,6 +4,12 @@ All notable changes to this package will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](http://keepachangelog.com/) principles.
 
+## 4.0.1 - 2026-12-15
+
+### Changed
+- Fiche 281.86 schema version `urn:f:d:2026:86:9` (final 2026 schemas of 10 Dec 2026), was `urn:f:d:2026:86:2`.
+- Fichesleutels (also written as field 2010) are limited to 100 characters, as in the v9 schema. A longer one skips the attest with `key_too_long`.
+
 ## 4.0.0 - 2026-11-30
 
 New major line, branched from 3.x, so PHP 7.3 applications and newer ones can share one package. The XML generator (`XmlGenerator`) is kept unchanged for income years up to 2025: it produces the same output as 3.x (guarded by a golden-file test). Income year 2026 and later use the new JSON Lines export in `Tactics\FodAttest28186\JsonLines`.

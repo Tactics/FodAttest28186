@@ -9,6 +9,8 @@ final class Fiche
 {
     public const MAX_PERIODES = 4;
 
+    public const MAXIMUM_KEY_LENGTH = 100;
+
     /** @var string */
     private $key;
 

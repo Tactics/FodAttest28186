@@ -42,7 +42,7 @@ final class JsonLinesFileRulesTest extends TestCase
         $records = ExportedLines::all((new JsonLinesExporter())->export(ModelFixtures::contact(), [$attest]));
 
         $this->assertSame(
-            ['urn:r:d:c:1', 'urn:r:d:o:1', 'urn:r:d:p:1', 'urn:r:d:p:1', 'urn:f:d:2026:86:2'],
+            ['urn:r:d:c:1', 'urn:r:d:o:1', 'urn:r:d:p:1', 'urn:r:d:p:1', 'urn:f:d:2026:86:9'],
             array_column($records, '$s')
         );
         foreach (['2064', '5100', '5200', '5300'] as $totalsField) {

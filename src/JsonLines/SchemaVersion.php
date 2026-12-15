@@ -13,5 +13,5 @@ final class SchemaVersion
 
     public const ORGANISATION = 'urn:r:d:o:1';
 
-    public const FICHE_281_86 = 'urn:f:d:2026:86:2';
+    public const FICHE_281_86 = 'urn:f:d:2026:86:9';
 }

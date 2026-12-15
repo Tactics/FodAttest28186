@@ -153,14 +153,14 @@ final class ResourceRules
     }
 
     /** @return Reason[] */
-    public static function key(string $role, string $key): array
+    public static function key(string $role, string $key, int $maximum = self::MAXIMUM_KEY_LENGTH): array
     {
         $length = Text::length($key);
         if ($length === 0) {
             return [Reason::of(Reason::KEY_EMPTY, ['role' => $role])];
         }
-        if ($length > self::MAXIMUM_KEY_LENGTH) {
-            return [Reason::of(Reason::KEY_TOO_LONG, ['role' => $role, 'length' => $length, 'maximum' => self::MAXIMUM_KEY_LENGTH])];
+        if ($length > $maximum) {
+            return [Reason::of(Reason::KEY_TOO_LONG, ['role' => $role, 'length' => $length, 'maximum' => $maximum])];
         }
 
         return [];

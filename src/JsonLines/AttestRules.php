@@ -27,7 +27,7 @@ final class AttestRules
     {
         $reasons = [];
         foreach ($attest->fiches() as $fiche) {
-            $reasons = array_merge($reasons, ResourceRules::key(self::ROLE_FICHE, $fiche->key()));
+            $reasons = array_merge($reasons, ResourceRules::key(self::ROLE_FICHE, $fiche->key(), Fiche::MAXIMUM_KEY_LENGTH));
         }
         foreach ($attest->periodes() as $periode) {
             $reasons = array_merge($reasons, self::periode($periode));

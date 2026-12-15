@@ -99,7 +99,7 @@ final class ValidationRulesTest extends TestCase
                 self::attest(['child' => new Child('C-1', '00000000128', str_repeat('é', 51), 'Lotte', null, self::home())]),
                 Reason::NAMES_INVALID,
             ],
-            'fiche key longer than 255 characters' => [ModelFixtures::attest(str_repeat('K', 254), [ModelFixtures::oneWeek()]), Reason::KEY_TOO_LONG],
+            'fiche key longer than 100 characters' => [ModelFixtures::attest(str_repeat('K', 99), [ModelFixtures::oneWeek()]), Reason::KEY_TOO_LONG],
             'child key longer than 255 characters' => [self::attest(['child' => self::child(str_repeat('C', 256), '00000000128')]), Reason::KEY_TOO_LONG],
             'empty schuldenaar key' => [self::attest(['schuldenaar' => new Schuldenaar('', '99090999997', 'Peeters', 'An', self::home())]), Reason::KEY_EMPTY],
             'certification code out of range' => [
@@ -148,7 +148,7 @@ final class ValidationRulesTest extends TestCase
             ],
             'child with national number only' => [self::attest(['child' => new Child('C-1', '00000000128', null, null, null, null)])],
             'empty address is no address' => [self::attest(['child' => new Child('C-1', '00000000128', 'Peeters', 'Lotte', null, new Address(null, ' ', null, null, null, ''))])],
-            'fiche key of exactly 255 characters' => [ModelFixtures::attest(str_repeat('K', 253), [ModelFixtures::oneWeek()])],
+            'fiche key of exactly 100 characters' => [ModelFixtures::attest(str_repeat('K', 98), [ModelFixtures::oneWeek()])],
             'resource key of exactly 255 characters' => [self::attest(['child' => self::child(str_repeat('C', 255), '00000000128')])],
             'five names of 50 characters' => [
                 self::attest(['schuldenaar' => new Schuldenaar('P-1', '99090999997', array_fill(0, 5, str_repeat('é', 50)), 'An', self::home())]),
